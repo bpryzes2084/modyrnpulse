@@ -1,0 +1,18 @@
+# Old rabbit-hole and membership pages now point to the homepage.
+/holes/* / 301
+/holes / 301
+/collections/* / 301
+/collections / 301
+/members/* / 301
+/members / 301
+/join/* / 301
+/join / 301
+/welcome/* / 301
+/welcome / 301
+/login/* / 301
+/login / 301
+/account/* / 301
+/account / 301
+/reset/* / 301
+/reset / 301
+/llms.txt / 301

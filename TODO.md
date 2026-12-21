@@ -1,33 +1,19 @@
 # Modyrn Pulse to-do
 
-## Membership (Square)
-- [x] Member accounts built: join → Square checkout → set password → members-only posts; cancellations lock out automatically
-- [ ] In Square: create subscription plans with fixed prices (suggested: $5/month and $50/year)
-- [ ] At developer.squareup.com: create an app, switch to Production, copy the Access token
-- [ ] In Cloudflare: Worker → Settings → Variables and Secrets → add Secret SQUARE_ACCESS_TOKEN
-- [ ] Do one real test signup, then cancel it in Square and check access stops (within 6 hours)
-- [ ] Write the first members-only post (content/members/, or ask Claude)
-- [ ] Add a contact email to the site so members can ask for password resets and cancellations
+## Before promoting the site
+- [ ] Add a contact email (data/site.json → contactEmail)
+- [ ] Privacy Policy covering creator applications and early-access emails (content/legal/privacy.html)
+- [ ] Terms of Service and DMCA pages (copy from modyrnpulse.pages.dev, then update for creators)
+- [ ] Optional: delete the old Pages project and the unused modyrnpulse-signups database in Cloudflare
+- [ ] Optional: remove the SQUARE_ACCESS_TOKEN secret from the Worker if you added one
 
-## Email sign-ups (off)
-- Form removed from the site. To turn it back on, set "newsletter": true in data/site.json.
-- [ ] Before turning it back on: plan to actually send emails, include an unsubscribe option, and cover it in the Privacy Policy
+## Payments (see the whiteboard plan)
+- [ ] Contact Finix sales: marketplace setup, creator identity checks, tax forms, sandbox account
+- [ ] Payments lawyer review of the money flow
+- [ ] Decide the platform fee
 
-## Before sharing widely
-- [ ] Copy Privacy Policy, Terms of Service and DMCA text from modyrnpulse.pages.dev (old site) and add to content/legal/
-- [ ] Then delete the old Cloudflare Pages project
-- [ ] Cloudflare → Security → Settings → Bot traffic: Block AI bots on all pages, Bot Fight Mode on, managed robots.txt on
-- [ ] Click through every rabbit hole on the live site (especially stuffin.space) and report broken ones
-
-## Make it more appealing
-- [ ] Preview screenshot for every card and page
-- [ ] Write guides for the remaining rabbit holes (only The Library of Babel has one)
-- [ ] Share preview images for links posted on social media and in texts
-- [ ] Rotate "This week's hole" automatically every Friday; "New" badges for added sites
-- [ ] Consider splitting Live Planet (16 sites) into two categories
-
-## Money
-- [ ] Check which listed sites have affiliate programs (GeoGuessr, Windy, Flightradar24) and add "Go Pro" links
-- [ ] Amazon Associates / Bookshop.org links where a book fits
-- [ ] Tip jar (Ko-fi or Buy Me a Coffee) in the footer
-- [ ] Update the Privacy Policy to cover member accounts, Square payments and affiliate links
+## Next builds
+- [ ] Mockups: creator sign-up flow and earnings dashboard
+- [ ] Creator accounts, profiles and posting
+- [ ] Media hosting for video and audio (decide: Cloudflare Stream/R2 or embeds)
+- [ ] Subscriptions and tips through Finix (PayPal optional), once approved

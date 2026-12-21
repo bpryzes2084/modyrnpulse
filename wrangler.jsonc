@@ -8,12 +8,12 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // Membership pages and /api/* run the Worker code; every other page is served straight from dist/.
-    "run_worker_first": ["/api/*", "/members", "/members/*", "/join", "/join/*", "/welcome", "/welcome/*", "/login", "/login/*", "/logout", "/logout/*", "/account", "/account/*", "/reset", "/reset/*"]
+    // Only the form endpoints run Worker code; every page is served straight from dist/.
+    "run_worker_first": ["/api/*"]
   },
   "d1_databases": [
     {
-      // Members, sessions and (switched-off) email sign-ups. Schema: migrations/0002_members.sql
+      // Creator applications and the fan early-access list. Schema: migrations/
       "binding": "DB",
       "database_name": "modyrnpulse-members",
       "database_id": "ef2fa36b-5f40-4582-96d0-25f36111384c"
