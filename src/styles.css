@@ -173,3 +173,15 @@ textarea.input { resize: vertical; min-height: 110px; line-height: 1.5; }
 .verse figcaption { font-size: 14px; color: #E6E0FF; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
 .verse figcaption strong { font: 800 18px var(--head); text-transform: uppercase; letter-spacing: 0.03em; color: #FFFFFF; }
 .verse[aria-busy="true"] blockquote p { opacity: .7; }
+
+/* Weather */
+.weather .wx-place { margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.wx-now { display: flex; align-items: center; gap: 14px; }
+.wx-icon { flex: 0 0 64px; height: 64px; border-radius: 12px; background: var(--orange); display: flex; align-items: center; justify-content: center; }
+.wx-icon svg { width: 40px; height: 40px; }
+.wx-temp { margin: 0; font: 800 48px/1 var(--head); }
+.wx-short { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+.wx-next { list-style: none; margin: 14px 0 12px; padding: 0; }
+.wx-next li { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.wx-next li span { color: var(--muted); text-align: right; }
+.wx-credit { margin-top: 10px; }

@@ -1,5 +1,5 @@
 // Cloudflare Worker for modyrnpulse.com (pre-launch).
-// Serves the static site from dist/, the Verse of the day (GET /api/verse), and two forms:
+// Serves the static site from dist/, Verse of the day (GET /api/verse), local weather (GET /api/weather), and two forms:
 //   POST /api/apply       creator applications  -> creator_applications table
 //   POST /api/subscribe   fan early-access list -> subscribers table
 // View both in Cloudflare: Storage & Databases → D1 → modyrnpulse-members → Console.
@@ -126,10 +126,58 @@ async function subscribe(request, env) {
   return reply(request, true, thanks, '/subscribed/');
 }
 
+// ---------- Weather (US National Weather Service, free for any use; US locations only) ----------
+// Location comes from Cloudflare's approximate IP location (request.cf); nothing is stored.
+const NWS_HEADERS = { 'user-agent': '(modyrnpulse.com, weather box)', accept: 'application/geo+json' };
+
+function weatherJson(body, maxAge) {
+  return new Response(JSON.stringify(body), {
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': `private, max-age=${maxAge}` },
+  });
+}
+
+async function weather(request, ctx) {
+  const url = new URL(request.url);
+  const cf = request.cf || {};
+  let lat = Number(url.searchParams.get('lat') ?? cf.latitude);
+  let lon = Number(url.searchParams.get('lon') ?? cf.longitude);
+  const forced = url.searchParams.has('lat');
+  if (!Number.isFinite(lat) || !Number.isFinite(lon) || (!forced && cf.country && cf.country !== 'US')) {
+    return weatherJson({ available: false, reason: 'outside-us' }, 3600);
+  }
+  lat = Math.round(lat * 10) / 10;
+  lon = Math.round(lon * 10) / 10;
+
+  const cache = caches.default;
+  const key = new Request(`https://modyrnpulse.com/api/weather?k=${lat},${lon}`);
+  const hit = await cache.match(key);
+  if (hit) return weatherJson(await hit.json(), 900);
+
+  try {
+    const p = await fetch(`https://api.weather.gov/points/${lat},${lon}`, { headers: NWS_HEADERS });
+    if (!p.ok) return weatherJson({ available: false, reason: p.status === 404 ? 'outside-us' : 'unavailable' }, 600);
+    const props = (await p.json()).properties || {};
+    const where = props.relativeLocation?.properties || {};
+    const f = await fetch(props.forecast, { headers: NWS_HEADERS });
+    if (!f.ok) return weatherJson({ available: false, reason: 'unavailable' }, 300);
+    const periods = ((await f.json()).properties?.periods || []).slice(0, 3).map((x) => ({
+      name: x.name, temp: x.temperature, unit: x.temperatureUnit, short: x.shortForecast, day: x.isDaytime, wind: x.windSpeed,
+    }));
+    if (!periods.length) return weatherJson({ available: false, reason: 'unavailable' }, 300);
+    const body = { available: true, place: [where.city, where.state].filter(Boolean).join(', '), periods };
+    ctx.waitUntil(cache.put(key, new Response(JSON.stringify(body), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=1800' } })));
+    return weatherJson(body, 900);
+  } catch (err) {
+    console.error('weather failed', err);
+    return weatherJson({ available: false, reason: 'unavailable' }, 300);
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/verse' && request.method === 'GET') return verse(request, ctx);
+    if (url.pathname === '/api/weather' && request.method === 'GET') return weather(request, ctx);
     if (url.pathname === '/api/apply' || url.pathname === '/api/subscribe') {
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { allow: 'POST' } });
       const origin = request.headers.get('origin');

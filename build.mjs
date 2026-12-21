@@ -76,7 +76,7 @@ function page({ title, description = site.description, path, body, home = false 
       <a href="${nav('#podcasts')}">Podcasts</a>
       <a href="${nav('#writing')}">Writing</a>
       <a href="${nav('#verse')}">Verse of the day</a>
-      <a href="${nav('#creators')}">For creators</a>
+      <a href="${nav('#apply')}">For creators</a>
       <a href="${nav('#early')}">Early access</a>
     </div>
   </nav>
@@ -167,15 +167,16 @@ function home() {
   </section>
 
   <aside class="col col-3 side" aria-label="Get involved">
-    <div class="module cta-dark" id="creators">
-      <h2 class="module-title light">Get paid for what you make</h2>
-      <ul class="ticks">
-        <li>Monthly subscriptions at your price</li>
-        <li>Tips on any post</li>
-        <li>Payouts to your bank</li>
-      </ul>
-      <a class="btn btn-orange btn-block" href="#apply">Apply as a creator</a>
-    </div>
+    <section class="module weather" id="weather" aria-labelledby="weather-title" data-weather>
+      <h2 class="module-title" id="weather-title">Weather</h2>
+      <p class="wx-place" data-wx-place>Finding your local forecast…</p>
+      <div class="wx-now" data-wx-now hidden>
+        <span class="wx-icon" data-wx-icon aria-hidden="true"></span>
+        <div><p class="wx-temp" data-wx-temp></p><p class="wx-short" data-wx-short></p></div>
+      </div>
+      <ul class="wx-next" data-wx-next hidden></ul>
+      <p class="fine wx-credit">Forecast from the National Weather Service. US locations only.</p>
+    </section>
     <div class="module" id="early">
       <h2 class="module-title">Fans: get in early</h2>
       <p class="module-text">Hear when Modyrn Pulse opens, and be first to follow new creators.</p>
