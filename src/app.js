@@ -97,3 +97,29 @@
     })
     .catch(function () { $('[data-wx-place]').textContent = 'Weather isn’t available right now. Try again later.'; });
 })();
+
+// Keep Verse of the day and Weather the same height on wide screens (they sit side by side at the top).
+(function () {
+  var a = document.querySelector('#verse');
+  var b = document.querySelector('#weather');
+  if (!a || !b) return;
+  var wide = window.matchMedia('(min-width: 1081px)');
+  var busy = false;
+  function equalize() {
+    if (busy) return;
+    busy = true;
+    a.style.minHeight = b.style.minHeight = '';
+    if (wide.matches) {
+      var h = Math.max(a.offsetHeight, b.offsetHeight) + 'px';
+      a.style.minHeight = b.style.minHeight = h;
+    }
+    busy = false;
+  }
+  var mo = new MutationObserver(function () { window.requestAnimationFrame(equalize); });
+  mo.observe(a, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+  mo.observe(b, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+  window.addEventListener('resize', equalize);
+  if (wide.addEventListener) wide.addEventListener('change', equalize);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalize);
+  equalize();
+})();
