@@ -123,3 +123,85 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalize);
   equalize();
 })();
+
+// Scores: league tabs and today's games.
+(function () {
+  var box = document.querySelector('[data-scores]');
+  if (!box || !window.fetch) return;
+  var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+  var panel = box.querySelector('[role="tabpanel"]');
+  var status = box.querySelector('[data-scores-status]');
+  var list = box.querySelector('[data-games]');
+  var cache = {};
+  var current = null;
+  var MSG = {
+    'not-configured': 'Scores are coming soon.',
+    unavailable: 'Scores aren’t available right now. Check back shortly.',
+    loading: 'Scores are updating. Check back in a minute.'
+  };
+
+  function timeOf(ms) {
+    try { return new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }); }
+    catch (e) { return ''; }
+  }
+  function row(team, other, final) {
+    var li = document.createElement('div');
+    li.className = 'team';
+    var won = final && team.score != null && other.score != null && team.score > other.score;
+    if (won) li.className += ' won';
+    var n = document.createElement('span'); n.className = 'team-name'; n.textContent = team.name;
+    var s = document.createElement('span'); s.className = 'team-score'; s.textContent = team.score == null ? '' : team.score;
+    li.appendChild(n); li.appendChild(s);
+    return li;
+  }
+  function render(id, d) {
+    if (id !== current) return;
+    list.textContent = '';
+    if (!d || !d.ok) { status.textContent = MSG[(d && d.reason)] || MSG.unavailable; return; }
+    if (!d.games.length) { status.textContent = 'No ' + id.toUpperCase() + ' games today.'; return; }
+    status.textContent = d.games.length + ' ' + id.toUpperCase() + ' game' + (d.games.length === 1 ? '' : 's') + ' today' + (d.stale ? ' (last update)' : '');
+    d.games.forEach(function (g) {
+      var li = document.createElement('li');
+      li.className = 'game game-' + g.state;
+      var top = document.createElement('p');
+      top.className = 'game-status';
+      top.textContent = g.state === 'pre' ? (g.start ? timeOf(g.start) : 'Scheduled')
+        : g.state === 'final' ? (g.detail && !/finished/i.test(g.detail) ? g.detail : 'Final')
+        : g.state === 'off' ? (g.detail || 'Postponed')
+        : (g.detail || 'Live');
+      if (g.state === 'live') { var dot = document.createElement('span'); dot.className = 'live-dot'; dot.setAttribute('aria-hidden', 'true'); top.prepend(dot); }
+      li.appendChild(top);
+      li.appendChild(row(g.away, g.home, g.state === 'final'));
+      li.appendChild(row(g.home, g.away, g.state === 'final'));
+      list.appendChild(li);
+    });
+  }
+  function load(id) {
+    current = id;
+    tabs.forEach(function (t) {
+      var on = t.dataset.league === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      if (on) panel.setAttribute('aria-labelledby', t.id);
+    });
+    if (cache[id] && Date.now() - cache[id].at < 120000) { render(id, cache[id].d); return; }
+    list.textContent = '';
+    status.textContent = 'Loading scores…';
+    fetch('/api/scores?league=' + id, { headers: { accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { cache[id] = { at: Date.now(), d: d }; render(id, d); })
+      .catch(function () { render(id, null); });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { load(t.dataset.league); });
+    t.addEventListener('keydown', function (e) {
+      var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : null;
+      if (j === null) return;
+      e.preventDefault();
+      var next = tabs[(j + tabs.length) % tabs.length];
+      next.focus(); load(next.dataset.league);
+    });
+  });
+  load(tabs[0].dataset.league);
+  setInterval(function () { if (!document.hidden && current) { delete cache[current]; load(current); } }, 5 * 60000);
+})();

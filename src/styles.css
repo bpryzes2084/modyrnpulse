@@ -187,3 +187,22 @@ textarea.input { resize: vertical; min-height: 110px; line-height: 1.5; }
 .wx-credit { margin-top: 10px; }
 .verse, .weather { display: flex; flex-direction: column; }
 .weather .wx-credit { margin-top: auto; padding-top: 10px; }
+
+/* Scores */
+.scores-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
+.scores-head .module-title { margin: 0; font-size: 30px; }
+.league-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.league-tabs button { font: 800 18px var(--head); letter-spacing: 0.04em; border: 2px solid var(--ink); background: #FFFFFF; color: var(--ink); border-radius: 10px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
+.league-tabs button[aria-selected="true"] { background: var(--ink); color: #FFFFFF; }
+.league-tabs button:hover { border-color: var(--violet); }
+.scores-status { margin: 6px 0 12px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.games { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.game { border: 2px solid var(--ink); border-radius: 12px; padding: 10px 14px 12px; background: #FFFFFF; }
+.game-status { margin: 0 0 8px; font: 700 13px var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--faint); display: flex; align-items: center; gap: 6px; }
+.game-live .game-status { color: #B42318; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #B42318; display: inline-block; }
+.team { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; font-size: 15px; }
+.team-name { font-weight: 600; }
+.team-score { font: 800 22px/1 var(--head); min-width: 28px; text-align: right; }
+.game-final .team:not(.won) { color: var(--faint); }
+.team.won .team-name::after { content: " ◂"; color: var(--violet); }

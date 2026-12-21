@@ -64,7 +64,7 @@ function page({ title, description = site.description, path, body, home = false 
   <div class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="/">${logo}<span>Modyrn Pulse</span></a>
-      <a class="btn btn-accent" href="${nav('#apply')}">Apply as a creator</a>
+      <a class="btn btn-accent" href="/apply/">Apply as a creator</a>
     </div>
   </div>
   <nav class="tabs" aria-label="Sections">
@@ -75,7 +75,8 @@ function page({ title, description = site.description, path, body, home = false 
       <a href="${nav('#podcasts')}">Podcasts</a>
       <a href="${nav('#writing')}">Writing</a>
       <a href="${nav('#verse')}">Verse of the day</a>
-      <a href="${nav('#apply')}">For creators</a>
+      <a href="${nav('#scores')}">Scores</a>
+      <a href="/apply/">For creators</a>
       <a href="${nav('#early')}">Early access</a>
     </div>
   </nav>
@@ -195,7 +196,29 @@ function home() {
     <p class="module-text">${esc(m.text)}</p>
   </section>`).join('\n  ')}
 
-  <section class="col col-12 module apply" id="apply" aria-labelledby="apply-title">
+  <section class="col col-12 module scores" id="scores" aria-labelledby="scores-title" data-scores>
+    <div class="scores-head">
+      <h2 class="module-title" id="scores-title">Scores</h2>
+      <div class="league-tabs" role="tablist" aria-label="League">
+        ${['NFL', 'NBA', 'MLB', 'NHL'].map((l, i) => `<button type="button" role="tab" id="tab-${l.toLowerCase()}" aria-controls="games-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-league="${l.toLowerCase()}">${l}</button>`).join('')}
+      </div>
+    </div>
+    <div id="games-panel" role="tabpanel" aria-labelledby="tab-nfl">
+      <p class="scores-status" data-scores-status aria-live="polite">Loading scores…</p>
+      <ul class="games" data-games></ul>
+    </div>
+    <p class="fine">Today’s games. Scores refresh about every 15 minutes. Data from API-SPORTS.</p>
+  </section>
+</div>`;
+  return page({ path: '/', body, home: true });
+}
+
+function applyPage() {
+  const body = `<div class="wrap portal">
+${APPLY}</div>`;
+  return page({ title: 'Apply as a creator', description: 'Apply to be one of the first creators on Modyrn Pulse.', path: '/apply/', body });
+}
+const APPLY = `  <section class="col col-12 module apply" id="apply" aria-labelledby="apply-title">
     <div class="apply-intro">
       <h2 class="module-title big" id="apply-title">Be one of the first creators</h2>
       <p class="module-text">We’re opening Modyrn Pulse to a small group of creators first. Tell us what you make and we’ll be in touch when creator accounts open.</p>
@@ -216,9 +239,7 @@ function home() {
       <p class="fine full">${consent}</p>
     </form>
   </section>
-</div>`;
-  return page({ path: '/', body, home: true });
-}
+`;
 
 const simple = (path, kicker, title, text, cta = '<a class="btn btn-light btn-lg" href="/">Back home</a>') => page({
   title: kicker, path,
@@ -238,6 +259,8 @@ cpSync(join(ROOT, 'src/app.js'), join(OUT, 'app.js'));
 
 const urls = ['/'];
 write('/', home());
+write('/apply/', applyPage());
+urls.push('/apply/');
 write('/applied/', simple('/applied/', 'Application received', 'Thanks, we’ve got your application.', 'We’ll email you when creator accounts open on Modyrn Pulse.'));
 write('/subscribed/', simple('/subscribed/', 'Early access', 'You’re on the list.', 'We’ll email you when Modyrn Pulse opens.'));
 for (const l of legal) {

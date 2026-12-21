@@ -1,8 +1,13 @@
 # Modyrn Pulse to-do
 
+## Scores
+- [ ] Sign up at dashboard.api-sports.io (free) and add the key to the Worker as Secret APISPORTS_KEY
+- [ ] Confirm with API-SPORTS that the free plan allows use on a commercial site (or upgrade)
+- [ ] After adding the key, check each league tab on the live site
+
 ## Before promoting the site
 - [ ] Add a contact email (data/site.json → contactEmail)
-- [ ] Privacy Policy covering creator applications and early-access emails (content/legal/privacy.html)
+- [ ] Privacy Policy covering creator applications, early-access emails and approximate location for weather (content/legal/privacy.html)
 - [ ] Terms of Service and DMCA pages (copy from modyrnpulse.pages.dev, then update for creators)
 - [ ] Optional: delete the old Pages project and the unused modyrnpulse-signups database in Cloudflare
 - [ ] Optional: remove the SQUARE_ACCESS_TOKEN secret from the Worker if you added one

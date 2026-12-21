@@ -1,10 +1,11 @@
 // Cloudflare Worker for modyrnpulse.com (pre-launch).
-// Serves the static site from dist/, Verse of the day (GET /api/verse), local weather (GET /api/weather), and two forms:
+// Serves the static site from dist/, Verse of the day (GET /api/verse), local weather (GET /api/weather), scores (GET /api/scores, see scores.js), and two forms:
 //   POST /api/apply       creator applications  -> creator_applications table
 //   POST /api/subscribe   fan early-access list -> subscribers table
 // View both in Cloudflare: Storage & Databases → D1 → modyrnpulse-members → Console.
 
 import { VERSES } from './verses.js';
+import { scores } from './scores.js';
 
 const TYPES = ['Videos & shorts', 'Music', 'Podcasts', 'Writing'];
 
@@ -76,7 +77,7 @@ function reply(request, ok, message, thanksPath, status = ok ? 200 : 400) {
     });
   }
   const origin = new URL(request.url).origin;
-  return Response.redirect(ok ? `${origin}${thanksPath}` : `${origin}/#apply`, 303);
+  return Response.redirect(ok ? `${origin}${thanksPath}` : `${origin}${thanksPath === '/applied/' ? '/apply/' : '/#early'}`, 303);
 }
 
 async function readForm(request) {
@@ -178,6 +179,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/verse' && request.method === 'GET') return verse(request, ctx);
     if (url.pathname === '/api/weather' && request.method === 'GET') return weather(request, ctx);
+    if (url.pathname === '/api/scores' && request.method === 'GET') {
+      try { return await scores(request, env); } catch (err) { console.error('scores route', err); return new Response(JSON.stringify({ ok: false, reason: 'unavailable' }), { headers: { 'content-type': 'application/json' } }); }
+    }
     if (url.pathname === '/api/apply' || url.pathname === '/api/subscribe') {
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { allow: 'POST' } });
       const origin = request.headers.get('origin');

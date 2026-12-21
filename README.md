@@ -14,6 +14,18 @@ The homepage shows one verse a day, changing at midnight Mountain time. The text
 
 The right column shows a local forecast from the US National Weather Service (api.weather.gov, free for any use), fetched by the Worker (`GET /api/weather`). The visitor's approximate location comes from Cloudflare's IP lookup (`request.cf`), so there is no location prompt and nothing is stored. Forecasts are cached for 30 minutes per area. Visitors outside the US see a short note instead.
 
+## Scores
+
+The bottom of the homepage shows today's NFL, NBA, MLB and NHL games from API-SPORTS (api-sports.io), via the Worker (`GET /api/scores?league=nfl`), in `src/scores.js`.
+
+**Setup:** sign up free at dashboard.api-sports.io. One key works for all four sports. Add it to the Worker as a **Secret** named `APISPORTS_KEY` (Settings → Variables and Secrets). Until then the box says "Scores are coming soon."
+
+**Quota:** each league is fetched at most every 16 minutes (NBA every 32 minutes, since it needs two calls), and the copy is shared through the D1 table `scores_cache`. That keeps every sport under the free plan's 100 requests/day. A failed call waits 10 minutes before retrying.
+
+## Creator applications
+
+The application form is at `/apply/`, which the top-bar **Apply as a creator** button opens.
+
 ## Seeing applications and sign-ups
 
 In Cloudflare, go to **Storage & Databases → D1 → modyrnpulse-members → Console**, then run one of these:
