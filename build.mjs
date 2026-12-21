@@ -33,7 +33,6 @@ function page({ title, description = site.description, path, body, home = false 
   const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: independent videos, music, podcasts and writing`;
   const nav = (p) => (home ? p : `/${p}`);
   const footerLinks = [
-    `<a href="${nav('#apply')}">Apply as a creator</a>`,
     `<a href="${nav('#early')}">Early access</a>`,
     site.contactEmail ? `<a href="mailto:${esc(site.contactEmail)}">Contact</a>` : '',
     ...legal.map((l) => `<a href="/${l.slug}/">${esc(l.title)}</a>`),
@@ -93,7 +92,7 @@ function page({ title, description = site.description, path, body, home = false 
     </div>
   </div>
   <div class="banner">
-    <div class="wrap banner-inner"><strong>Opening soon</strong><span>Modyrn Pulse is opening to its first creators.</span><a href="${nav('#apply')}">Apply now →</a></div>
+    <div class="wrap banner-inner"><strong>Opening soon</strong><span>Modyrn Pulse is opening to its first creators.</span></div>
   </div>
 </header>
 <main id="main">
@@ -154,8 +153,7 @@ function home() {
         <h1 class="lead-title" id="lead-title">Find creators worth getting lost in.</h1>
         <p class="lead-text">Modyrn Pulse is a new home for independent creators. Subscribe to the ones you love, or send a tip when something hits.</p>
         <div class="lead-cta">
-          <a class="btn btn-orange btn-lg" href="#apply">Apply as a creator</a>
-          <a class="btn btn-light btn-lg" href="#early">Get early access</a>
+          <a class="btn btn-orange btn-lg" href="#early">Get early access</a>
         </div>
       </div>
     </div>
