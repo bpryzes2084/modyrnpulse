@@ -158,8 +158,9 @@
     if (id !== current) return;
     list.textContent = '';
     if (!d || !d.ok) { status.textContent = MSG[(d && d.reason)] || MSG.unavailable; return; }
-    if (!d.games.length) { status.textContent = 'No ' + id.toUpperCase() + ' games today.'; return; }
-    status.textContent = d.games.length + ' ' + id.toUpperCase() + ' game' + (d.games.length === 1 ? '' : 's') + ' today' + (d.stale ? ' (last update)' : '');
+    var name = d.label || id.toUpperCase();
+    if (!d.games.length) { status.textContent = 'No ' + name + ' games today.'; return; }
+    status.textContent = d.games.length + ' ' + name + ' game' + (d.games.length === 1 ? '' : 's') + ' today' + (d.stale ? ' (last update)' : '');
     d.games.forEach(function (g) {
       var li = document.createElement('li');
       li.className = 'game game-' + g.state;
@@ -199,7 +200,7 @@
       if (j === null) return;
       e.preventDefault();
       var next = tabs[(j + tabs.length) % tabs.length];
-      next.focus(); load(next.dataset.league);
+      next.focus(); next.scrollIntoView({ block: 'nearest', inline: 'nearest' }); load(next.dataset.league);
     });
   });
   load(tabs[0].dataset.league);

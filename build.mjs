@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LEAGUES } from './src/scores.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const OUT = join(ROOT, 'dist');
@@ -200,7 +201,7 @@ function home() {
     <div class="scores-head">
       <h2 class="module-title" id="scores-title">Scores</h2>
       <div class="league-tabs" role="tablist" aria-label="League">
-        ${['NFL', 'NBA', 'MLB', 'NHL'].map((l, i) => `<button type="button" role="tab" id="tab-${l.toLowerCase()}" aria-controls="games-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-league="${l.toLowerCase()}">${l}</button>`).join('')}
+        ${Object.entries(LEAGUES).map(([id, l], i) => `<button type="button" role="tab" id="tab-${id}" aria-controls="games-panel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-league="${id}">${esc(l.label)}</button>`).join('')}
       </div>
     </div>
     <div id="games-panel" role="tabpanel" aria-labelledby="tab-nfl">

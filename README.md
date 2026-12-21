@@ -16,11 +16,13 @@ The right column shows a local forecast from the US National Weather Service (ap
 
 ## Scores
 
-The bottom of the homepage shows today's NFL, NBA, MLB and NHL games from API-SPORTS (api-sports.io), via the Worker (`GET /api/scores?league=nfl`), in `src/scores.js`.
+The bottom of the homepage shows today's games for NFL, college football, NBA, men's college basketball, WNBA, MLB, NHL, MLS, the Premier League and the Champions League, from API-SPORTS (api-sports.io). The Worker serves them at `GET /api/scores?league=nfl`; the code is in `src/scores.js`.
 
-**Setup:** sign up free at dashboard.api-sports.io. One key works for all four sports. Add it to the Worker as a **Secret** named `APISPORTS_KEY` (Settings → Variables and Secrets). Until then the box says "Scores are coming soon."
+**Setup:** sign up free at dashboard.api-sports.io. One key works for every sport. Add it to the Worker as a **Secret** named `APISPORTS_KEY` (Settings → Variables and Secrets). Until then the box says "Scores are coming soon."
 
-**Quota:** each league is fetched at most every 16 minutes (NBA every 32 minutes, since it needs two calls), and the copy is shared through the D1 table `scores_cache`. That keeps every sport under the free plan's 100 requests/day. A failed call waits 10 minutes before retrying.
+**Quota:** the Worker makes one request per *sport* (american-football, basketball, baseball, hockey, soccer) for all of today's games, at most every 16 minutes. That copy is shared through the D1 table `scores_cache`, and leagues are picked out of it. That's about 90 requests a day per sport, under the free plan's 100, however many leagues are shown. A failed call waits 10 minutes before retrying.
+
+**Adding or removing a league:** edit `LEAGUES` in `src/scores.js`, using the API-SPORTS league id and name. The homepage tabs are built from that list. A league in a sport already listed costs no extra requests. A new sport (for example hockey's AHL is free, but MMA or Formula 1 are different APIs) adds its own requests.
 
 ## Creator applications
 

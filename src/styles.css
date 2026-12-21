@@ -189,9 +189,10 @@ textarea.input { resize: vertical; min-height: 110px; line-height: 1.5; }
 .weather .wx-credit { margin-top: auto; padding-top: 10px; }
 
 /* Scores */
-.scores-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
+.scores-head { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 8px; }
 .scores-head .module-title { margin: 0; font-size: 30px; }
-.league-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.league-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.league-tabs button { flex: 0 0 auto; }
 .league-tabs button { font: 800 18px var(--head); letter-spacing: 0.04em; border: 2px solid var(--ink); background: #FFFFFF; color: var(--ink); border-radius: 10px; padding: 8px 16px; min-height: 44px; cursor: pointer; }
 .league-tabs button[aria-selected="true"] { background: var(--ink); color: #FFFFFF; }
 .league-tabs button:hover { border-color: var(--violet); }
