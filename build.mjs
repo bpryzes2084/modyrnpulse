@@ -20,8 +20,13 @@ const legal = Object.entries(LEGAL)
   .map(([k, title]) => ({ slug: k, title, html: readFileSync(join(ROOT, `content/legal/${k}.html`), 'utf8') }));
 const privacy = legal.find((l) => l.slug === 'privacy');
 
-const logo = `<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#C8F135" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="14" r="12"/><circle cx="14" cy="14" r="7"/><circle cx="14" cy="14" r="2.5"/></svg>`;
-const lock = `<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+const logo = `<svg aria-hidden="true" width="32" height="32" viewBox="0 0 30 30"><rect width="30" height="30" rx="7" fill="#5B3DF5"/><path d="M5 16h5l3-7 4 12 3-5h5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const ICONS = {
+  video: `<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M7 4l13 8-13 8z"/></svg>`,
+  music: `<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+  podcast: `<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1C1633" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`,
+  writing: `<svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 11h16M4 16h10"/></svg>`,
+};
 
 function page({ title, description = site.description, path, body, home = false }) {
   const url = site.url + path;
@@ -29,6 +34,7 @@ function page({ title, description = site.description, path, body, home = false 
   const nav = (p) => (home ? p : `/${p}`);
   const footerLinks = [
     `<a href="${nav('#apply')}">Apply as a creator</a>`,
+    `<a href="${nav('#early')}">Early access</a>`,
     site.contactEmail ? `<a href="mailto:${esc(site.contactEmail)}">Contact</a>` : '',
     ...legal.map((l) => `<a href="/${l.slug}/">${esc(l.title)}</a>`),
   ].filter(Boolean).join('\n        ');
@@ -46,25 +52,48 @@ function page({ title, description = site.description, path, body, home = false 
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0D0C12">
+<meta name="theme-color" content="#1C1633">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/styles.css?v=${ver}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-  <nav class="site-nav" aria-label="Main">
-    <a class="brand" href="/">${logo}<span>Modyrn <em>Pulse</em></span></a>
-    <div class="nav-links">
-      <a class="hide-sm" href="${nav('#how')}">How it works</a>
-      <a class="hide-sm" href="${nav('#creators')}">For creators</a>
-      <a class="hide-sm" href="${nav('#early')}">Early access</a>
+<header>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/">${logo}<span>Modyrn Pulse</span></a>
       <a class="btn btn-accent" href="${nav('#apply')}">Apply as a creator</a>
     </div>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <div class="wrap tabs-inner">
+      <a href="/"${home ? ' aria-current="page"' : ''}>Home</a>
+      <a href="${nav('#videos')}">Videos</a>
+      <a href="${nav('#music')}">Music</a>
+      <a href="${nav('#podcasts')}">Podcasts</a>
+      <a href="${nav('#writing')}">Writing</a>
+      <a href="${nav('#creators')}">For creators</a>
+      <a href="${nav('#early')}">Early access</a>
+    </div>
   </nav>
+  <div class="ticker" aria-label="What's coming">
+    <div class="wrap ticker-inner">
+      <span class="ticker-label">On the way</span>
+      <ul class="ticker-items">
+        <li><strong>Subscriptions</strong><span>monthly support</span><b>▲</b></li>
+        <li><strong>Tips</strong><span>one-time thanks</span><b>▲</b></li>
+        <li><strong>Members-only posts</strong><span>for subscribers</span><b>▲</b></li>
+        <li><strong>Bank payouts</strong><span>for creators</span><b>▲</b></li>
+        <li><strong>Videos · Music · Podcasts · Writing</strong><span>all in one place</span><b>▲</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="banner">
+    <div class="wrap banner-inner"><strong>Opening soon</strong><span>Modyrn Pulse is opening to its first creators.</span><a href="${nav('#apply')}">Apply now →</a></div>
+  </div>
 </header>
 <main id="main">
 ${body}
@@ -87,108 +116,104 @@ const consent = privacy
   ? `By sending this you agree to our <a href="/privacy/">Privacy Policy</a>.`
   : 'We only use your email to contact you about Modyrn Pulse.';
 
-const TYPES = [
-  { label: 'Videos & shorts', ratio: '16 / 9', tint: '#2B2440', text: 'Long videos and quick shorts, with subscriber-only cuts.' },
-  { label: 'Music', ratio: '16 / 9', tint: '#1F3324', text: 'New tracks, demos and early releases for supporters.' },
-  { label: 'Podcasts', ratio: '16 / 9', tint: '#3A2228', text: 'Episodes, bonus shows and ad-free feeds.' },
-  { label: 'Writing', ratio: '16 / 9', tint: '#1E2C3A', text: 'Essays, stories and posts, some for subscribers only.' },
+const MODULES = [
+  { id: 'music', title: 'Music', icon: 'music', tone: 'violet', text: 'New tracks, demos and early releases, with charts of the creators fans are backing.' },
+  { id: 'podcasts', title: 'Podcasts', icon: 'podcast', tone: 'orange', text: 'Episodes, bonus shows and ad-free feeds for subscribers.' },
+  { id: 'writing', title: 'Writing', icon: 'writing', tone: 'ink', text: 'Essays, stories and posts, some free and some for subscribers.' },
 ];
 
 function home() {
   const body = `
-<section class="wrap hero">
-  <div class="hero-main">
-    <p class="eyebrow">Coming soon · Videos · Music · Podcasts · Writing</p>
-    <h1 class="display">Find creators worth<br><em>getting lost in.</em></h1>
-    <p class="lede">Modyrn Pulse is a new home for independent videos, music, podcasts and writing. Subscribe to the creators you love, or send a tip when something hits.</p>
-  </div>
-  <div class="hero-cta">
-    <a class="btn btn-accent btn-lg" href="#apply">Apply as a creator <span aria-hidden="true">→</span></a>
-    <a class="btn btn-ghost btn-lg" href="#early">Get early access</a>
-  </div>
-</section>
+<div class="wrap portal">
 
-<section class="wrap section" aria-labelledby="types-title">
-  <div class="section-head"><h2 class="h2" id="types-title">What you’ll find here</h2></div>
-  <div class="grid">
-    ${TYPES.map((t, i) => `<div class="card">
-      <div class="thumb" style="aspect-ratio:${t.ratio};background:${t.tint}">
-        <span class="badge">${esc(t.label)}</span>
-        ${i % 2 === 0 ? `<span class="badge badge-lock">${lock}Subscribers</span>` : ''}
+  <aside class="col col-3 module" aria-labelledby="how-title" id="how">
+    <h2 class="module-title" id="how-title">How it works</h2>
+    <ol class="rail">
+      <li><span class="rail-n">1</span><div><strong>Follow creators</strong><p>Find independent videos, music, podcasts and writing.</p></div></li>
+      <li><span class="rail-n">2</span><div><strong>Subscribe or tip</strong><p>Back a creator monthly, or send a one-time tip.</p></div></li>
+      <li><span class="rail-n">3</span><div><strong>Unlock more</strong><p>Subscribers get members-only posts. Cancel anytime.</p></div></li>
+      <li><span class="rail-n">4</span><div><strong>Creators get paid</strong><p>Earnings are paid out to their own bank account.</p></div></li>
+    </ol>
+  </aside>
+
+  <section class="col col-6 lead" aria-labelledby="lead-title">
+    <div class="lead-card">
+      <div class="lead-media">
+        <span class="tag tag-orange">Coming soon</span>
+        <p class="lead-kicker">Videos · Music · Podcasts · Writing</p>
+        <h1 class="lead-title" id="lead-title">Find creators worth getting lost in.</h1>
+        <p class="lead-text">Modyrn Pulse is a new home for independent creators. Subscribe to the ones you love, or send a tip when something hits.</p>
+        <div class="lead-cta">
+          <a class="btn btn-orange btn-lg" href="#apply">Apply as a creator</a>
+          <a class="btn btn-light btn-lg" href="#early">Get early access</a>
+        </div>
       </div>
-      <div class="card-body"><h3>${esc(t.label)}</h3><p>${esc(t.text)}</p></div>
-    </div>`).join('\n    ')}
-  </div>
-</section>
-
-<section id="how" class="wrap section" aria-labelledby="how-title">
-  <div class="section-head"><h2 class="h2" id="how-title">How it works</h2></div>
-  <ol class="steps-grid">
-    <li><span class="n">01</span><h3>Follow creators</h3><p>Find independent creators across videos, music, podcasts and writing.</p></li>
-    <li><span class="n">02</span><h3>Subscribe or tip</h3><p>Back a creator with a monthly subscription, or send a one-time tip.</p></li>
-    <li><span class="n">03</span><h3>Unlock more</h3><p>Subscribers get the creator’s members-only posts. Cancel anytime.</p></li>
-  </ol>
-</section>
-
-<section id="creators" class="band" aria-labelledby="cr-title">
-  <div class="wrap band-inner">
-    <div class="band-lead">
-      <p class="eyebrow">For creators</p>
-      <h2 class="h2 big" id="cr-title">Get paid for<br><em>what you make.</em></h2>
-      <a class="btn btn-accent btn-lg" href="#apply">Apply as a creator</a>
     </div>
-    <div class="features">
-      <div class="feature"><span class="n">01</span><h3>Monthly subscriptions</h3><p>Set your own price. Subscribers unlock your members-only posts.</p></div>
-      <div class="feature"><span class="n">02</span><h3>Tips</h3><p>Fans can say thanks on any post, subscribed or not.</p></div>
-      <div class="feature"><span class="n">03</span><h3>Payouts to your bank</h3><p>Your earnings are paid out to your own bank account.</p></div>
+    <div class="lead-subs" id="videos">
+      <div class="sub-card"><div class="sub-thumb tone-violet">${ICONS.video}<span class="tag">Videos</span></div><p>Long videos with subscriber-only cuts</p></div>
+      <div class="sub-card"><div class="sub-thumb tone-orange">${ICONS.video.replace('#FFFFFF', '#1C1633')}<span class="tag">Shorts</span></div><p>Quick shorts from the creators you follow</p></div>
+      <div class="sub-card"><div class="sub-thumb tone-ink">${ICONS.video}<span class="tag">Members</span></div><p>Behind-the-scenes extras for subscribers</p></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="apply" class="wrap section form-section" aria-labelledby="apply-title">
-  <div class="form-intro">
-    <p class="eyebrow">Creator applications</p>
-    <h2 class="h2" id="apply-title">Be one of the first<br><em>creators.</em></h2>
-    <p class="lede">We’re opening Modyrn Pulse to a small group of creators first. Tell us what you make and we’ll be in touch when creator accounts open.</p>
-  </div>
-  <form class="panel-form" action="/api/apply" method="post" data-ajax novalidate>
-    <div class="field"><label for="a-name">Your name or creator name</label><input class="input" id="a-name" name="name" required maxlength="100" autocomplete="name"></div>
-    <div class="field"><label for="a-email">Email</label><input class="input" id="a-email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
-    <fieldset class="checks"><legend>What do you make?</legend>
-      ${CREATOR_TYPES.map((t) => `<label class="check"><input type="checkbox" name="types" value="${esc(t)}"><span>${esc(t)}</span></label>`).join('\n      ')}
-    </fieldset>
-    <div class="field"><label for="a-link">Link to your work <span class="opt">(optional)</span></label><input class="input" id="a-link" name="link" type="url" maxlength="300" placeholder="https://"></div>
-    <div class="field"><label for="a-about">Tell us about what you make <span class="opt">(optional)</span></label><textarea class="input" id="a-about" name="about" rows="4" maxlength="1500"></textarea></div>
-    <div class="hp" aria-hidden="true"><label for="a-website">Leave this empty</label><input id="a-website" name="website" tabindex="-1" autocomplete="off"></div>
-    <button class="btn btn-accent btn-lg" type="submit">Send application</button>
-    <p class="form-msg" role="status" aria-live="polite" data-msg></p>
-    <p class="fine">${consent}</p>
-  </form>
-</section>
-
-<section id="early" class="band" aria-labelledby="early-title">
-  <div class="wrap band-inner">
-    <div class="band-lead">
-      <p class="eyebrow">For fans</p>
-      <h2 class="h2" id="early-title">Get in <em>early.</em></h2>
-      <p class="lede">Hear when Modyrn Pulse opens, and be first to follow new creators.</p>
+  <aside class="col col-3 side" aria-label="Get involved">
+    <div class="module cta-dark" id="creators">
+      <h2 class="module-title light">Get paid for what you make</h2>
+      <ul class="ticks">
+        <li>Monthly subscriptions at your price</li>
+        <li>Tips on any post</li>
+        <li>Payouts to your bank</li>
+      </ul>
+      <a class="btn btn-orange btn-block" href="#apply">Apply as a creator</a>
     </div>
-    <form class="signup" action="/api/subscribe" method="post" data-ajax novalidate>
-      <div class="field"><label for="e-email">Email address</label><input class="input" id="e-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></div>
-      <div class="hp" aria-hidden="true"><label for="e-website">Leave this empty</label><input id="e-website" name="website" tabindex="-1" autocomplete="off"></div>
-      <input type="hidden" name="source" value="early-access">
-      <button class="btn btn-accent" type="submit">Get early access</button>
-      <p class="form-msg" role="status" aria-live="polite" data-msg></p>
-      <p class="fine">${consent}</p>
+    <div class="module" id="early">
+      <h2 class="module-title">Fans: get in early</h2>
+      <p class="module-text">Hear when Modyrn Pulse opens, and be first to follow new creators.</p>
+      <form class="stack-form" action="/api/subscribe" method="post" data-ajax novalidate>
+        <div class="field"><label for="e-email">Email address</label><input class="input" id="e-email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="hp" aria-hidden="true"><label for="e-website">Leave this empty</label><input id="e-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <input type="hidden" name="source" value="early-access">
+        <button class="btn btn-accent btn-block" type="submit">Get early access</button>
+        <p class="form-msg" role="status" aria-live="polite" data-msg></p>
+        <p class="fine">${consent}</p>
+      </form>
+    </div>
+  </aside>
+
+  ${MODULES.map((m) => `<section class="col col-4 module" id="${m.id}" aria-labelledby="${m.id}-title">
+    <h2 class="module-title" id="${m.id}-title">${m.title} <span class="soon">Coming soon</span></h2>
+    <div class="module-art tone-${m.tone}">${ICONS[m.icon]}</div>
+    <p class="module-text">${esc(m.text)}</p>
+  </section>`).join('\n  ')}
+
+  <section class="col col-12 module apply" id="apply" aria-labelledby="apply-title">
+    <div class="apply-intro">
+      <h2 class="module-title big" id="apply-title">Be one of the first creators</h2>
+      <p class="module-text">We’re opening Modyrn Pulse to a small group of creators first. Tell us what you make and we’ll be in touch when creator accounts open.</p>
+    </div>
+    <form class="apply-form" action="/api/apply" method="post" data-ajax novalidate>
+      <div class="field"><label for="a-name">Your name or creator name</label><input class="input" id="a-name" name="name" required maxlength="100" autocomplete="name"></div>
+      <div class="field"><label for="a-email">Email</label><input class="input" id="a-email" name="email" type="email" required maxlength="254" autocomplete="email"></div>
+      <fieldset class="checks full"><legend>What do you make?</legend>
+        ${CREATOR_TYPES.map((t) => `<label class="check"><input type="checkbox" name="types" value="${esc(t)}"><span>${esc(t)}</span></label>`).join('\n        ')}
+      </fieldset>
+      <div class="field full"><label for="a-link">Link to your work <span class="opt">(optional)</span></label><input class="input" id="a-link" name="link" type="url" maxlength="300" placeholder="https://"></div>
+      <div class="field full"><label for="a-about">Tell us about what you make <span class="opt">(optional)</span></label><textarea class="input" id="a-about" name="about" rows="4" maxlength="1500"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="a-website">Leave this empty</label><input id="a-website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="full apply-actions">
+        <button class="btn btn-accent btn-lg" type="submit">Send application</button>
+        <p class="form-msg" role="status" aria-live="polite" data-msg></p>
+      </div>
+      <p class="fine full">${consent}</p>
     </form>
-  </div>
-</section>`;
+  </section>
+</div>`;
   return page({ path: '/', body, home: true });
 }
 
-const thanks = (path, eyebrow, title, text) => page({
-  title: eyebrow, path,
-  body: `<section class="wrap hero"><div class="hero-main"><p class="eyebrow">${esc(eyebrow)}</p><h1 class="display">${title}</h1><p class="lede">${esc(text)}</p></div><div class="hero-cta"><a class="btn btn-ghost btn-lg" href="/">Back home</a></div></section>`,
+const simple = (path, kicker, title, text, cta = '<a class="btn btn-light btn-lg" href="/">Back home</a>') => page({
+  title: kicker, path,
+  body: `<div class="wrap simple"><div class="lead-card"><div class="lead-media"><span class="tag tag-orange">${esc(kicker)}</span><h1 class="lead-title">${title}</h1><p class="lead-text">${esc(text)}</p><div class="lead-cta">${cta}</div></div></div></div>`,
 });
 
 function write(path, html) {
@@ -204,17 +229,14 @@ cpSync(join(ROOT, 'src/app.js'), join(OUT, 'app.js'));
 
 const urls = ['/'];
 write('/', home());
-write('/applied/', thanks('/applied/', 'Application received', 'Thanks, we’ve got<br><em>your application.</em>', 'We’ll email you when creator accounts open on Modyrn Pulse.'));
-write('/subscribed/', thanks('/subscribed/', 'Early access', 'You’re on<br><em>the list.</em>', 'We’ll email you when Modyrn Pulse opens.'));
+write('/applied/', simple('/applied/', 'Application received', 'Thanks, we’ve got your application.', 'We’ll email you when creator accounts open on Modyrn Pulse.'));
+write('/subscribed/', simple('/subscribed/', 'Early access', 'You’re on the list.', 'We’ll email you when Modyrn Pulse opens.'));
 for (const l of legal) {
   const path = `/${l.slug}/`;
-  write(path, page({ title: l.title, path, description: `${l.title} for ${site.name}.`, body: `<div class="wrap"><div class="prose"><h1>${esc(l.title)}</h1>${l.html}</div></div>` }));
+  write(path, page({ title: l.title, path, description: `${l.title} for ${site.name}.`, body: `<div class="wrap"><div class="module prose"><h1>${esc(l.title)}</h1>${l.html}</div></div>` }));
   urls.push(path);
 }
-writeFileSync(join(OUT, '404.html'), page({
-  title: 'Page not found', path: '/404',
-  body: `<section class="wrap hero"><div class="hero-main"><p class="eyebrow">404</p><h1 class="display">This page<br><em>doesn’t exist.</em></h1><p class="lede">It may have moved while Modyrn Pulse gets ready for creators.</p></div><div class="hero-cta"><a class="btn btn-accent btn-lg" href="/">Back home</a></div></section>`,
-}));
+writeFileSync(join(OUT, '404.html'), simple('/404', '404', 'This page doesn’t exist.', 'It may have moved while Modyrn Pulse gets ready for creators.', '<a class="btn btn-orange btn-lg" href="/">Back home</a>'));
 
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
