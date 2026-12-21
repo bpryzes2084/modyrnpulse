@@ -1,0 +1,21 @@
+// References for Verse of the day, one per day in rotation. Text is fetched from bible-api.com (KJV, public domain).
+export const VERSES = [
+  'John 3:16', 'Psalms 23:1', 'Proverbs 3:5-6', 'Philippians 4:13', 'Jeremiah 29:11', 'Romans 8:28', 'Isaiah 40:31',
+  'Joshua 1:9', 'Matthew 11:28', 'Psalms 46:1', 'Romans 12:2', 'Philippians 4:6-7', '2 Corinthians 5:17', 'Galatians 5:22-23',
+  'Hebrews 11:1', '1 Corinthians 13:4-5', 'Ephesians 2:8-9', 'Matthew 6:33', 'Psalms 119:105', 'Isaiah 41:10',
+  'Lamentations 3:22-23', 'Micah 6:8', 'John 14:6', 'John 14:27', 'Romans 5:8', 'Romans 15:13', '1 John 4:19',
+  'Psalms 27:1', 'Psalms 37:4', 'Psalms 91:1', 'Psalms 121:1-2', 'Psalms 139:14', 'Proverbs 16:3', 'Proverbs 18:10',
+  'Ecclesiastes 3:1', 'Isaiah 26:3', 'Isaiah 53:5', 'Zephaniah 3:17', 'Matthew 5:14', 'Matthew 5:16', 'Matthew 7:7',
+  'Matthew 19:26', 'Matthew 28:20', 'Mark 11:24', 'Luke 1:37', 'Luke 6:31', 'John 1:5', 'John 8:12', 'John 10:10',
+  'John 11:25', 'John 13:34', 'John 15:5', 'John 16:33', 'Acts 1:8', 'Romans 1:16', 'Romans 6:23', 'Romans 8:1',
+  'Romans 8:31', 'Romans 8:38-39', 'Romans 10:9', 'Romans 12:12', '1 Corinthians 10:13', '1 Corinthians 16:14',
+  '2 Corinthians 4:16', '2 Corinthians 12:9', 'Galatians 2:20', 'Galatians 6:9', 'Ephesians 3:20', 'Ephesians 4:32',
+  'Ephesians 6:10', 'Philippians 1:6', 'Philippians 4:8', 'Philippians 4:19', 'Colossians 3:23', '1 Thessalonians 5:16-18',
+  '2 Timothy 1:7', '2 Timothy 3:16', 'Hebrews 4:16', 'Hebrews 12:1', 'Hebrews 13:8', 'James 1:5', 'James 1:17',
+  'James 4:8', '1 Peter 5:7', '1 John 1:9', '1 John 4:18', 'Revelation 21:4', 'Genesis 1:1', 'Genesis 28:15',
+  'Exodus 14:14', 'Numbers 6:24-26', 'Deuteronomy 31:6', '1 Samuel 16:7', '2 Chronicles 7:14', 'Nehemiah 8:10',
+  'Psalms 16:11', 'Psalms 19:14', 'Psalms 30:5', 'Psalms 34:8', 'Psalms 34:18', 'Psalms 51:10', 'Psalms 55:22',
+  'Psalms 62:1', 'Psalms 73:26', 'Psalms 100:4', 'Psalms 103:12', 'Psalms 118:24', 'Psalms 145:18', 'Psalms 147:3',
+  'Proverbs 4:23', 'Proverbs 17:17', 'Isaiah 9:6', 'Isaiah 43:2', 'Isaiah 55:8-9', 'Matthew 5:9', 'Matthew 6:34',
+  'Matthew 22:37', 'John 15:13', 'Romans 12:10', 'Colossians 3:2', 'Hebrews 10:23', '1 John 3:18',
+];

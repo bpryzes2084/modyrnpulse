@@ -25,3 +25,21 @@
     });
   });
 })();
+
+// Verse of the day: the page ships with John 3:16 and swaps in today's verse.
+(function () {
+  var box = document.querySelector('[data-verse]');
+  if (!box || !window.fetch) return;
+  var section = box.closest('section');
+  section.setAttribute('aria-busy', 'true');
+  fetch('/api/verse', { headers: { accept: 'application/json' } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.text) return;
+      box.querySelector('[data-verse-text]').textContent = d.text;
+      box.querySelector('[data-verse-ref]').textContent = d.reference;
+      box.querySelector('[data-verse-tr]').textContent = d.translation || 'King James Version';
+    })
+    .catch(function () {})
+    .then(function () { section.removeAttribute('aria-busy'); });
+})();

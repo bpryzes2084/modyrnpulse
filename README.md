@@ -6,6 +6,10 @@ A creator platform for independent videos, music, podcasts and writing. This rep
 - Build command: `node build.mjs`
 - Deploy command: `npx wrangler deploy`
 
+## Verse of the day
+
+The homepage shows one verse a day, changing at midnight Mountain time. The text is the King James Version (public domain), fetched from bible-api.com by the Worker (`GET /api/verse`) and cached for the day. The rotation list is `src/verses.js`: add, remove or reorder references there. If bible-api.com can't be reached, the box shows John 3:16.
+
 ## Seeing applications and sign-ups
 
 In Cloudflare, go to **Storage & Databases → D1 → modyrnpulse-members → Console**, then run one of these:

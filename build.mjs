@@ -75,6 +75,7 @@ function page({ title, description = site.description, path, body, home = false 
       <a href="${nav('#music')}">Music</a>
       <a href="${nav('#podcasts')}">Podcasts</a>
       <a href="${nav('#writing')}">Writing</a>
+      <a href="${nav('#verse')}">Verse of the day</a>
       <a href="${nav('#creators')}">For creators</a>
       <a href="${nav('#early')}">Early access</a>
     </div>
@@ -126,7 +127,15 @@ function home() {
   const body = `
 <div class="wrap portal">
 
-  <aside class="col col-3 module" aria-labelledby="how-title" id="how">
+  <div class="col col-3 left-stack">
+  <section class="module verse" id="verse" aria-labelledby="verse-title">
+    <h2 class="module-title" id="verse-title">Verse of the day</h2>
+    <figure class="verse-body" data-verse>
+      <blockquote><p data-verse-text>For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.</p></blockquote>
+      <figcaption><strong data-verse-ref>John 3:16</strong> <span data-verse-tr>King James Version</span></figcaption>
+    </figure>
+  </section>
+  <aside class="module" aria-labelledby="how-title" id="how">
     <h2 class="module-title" id="how-title">How it works</h2>
     <ol class="rail">
       <li><span class="rail-n">1</span><div><strong>Follow creators</strong><p>Find independent videos, music, podcasts and writing.</p></div></li>
@@ -135,6 +144,7 @@ function home() {
       <li><span class="rail-n">4</span><div><strong>Creators get paid</strong><p>Earnings are paid out to their own bank account.</p></div></li>
     </ol>
   </aside>
+  </div>
 
   <section class="col col-6 lead" aria-labelledby="lead-title">
     <div class="lead-card">

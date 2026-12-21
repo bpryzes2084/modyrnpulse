@@ -1,10 +1,51 @@
 // Cloudflare Worker for modyrnpulse.com (pre-launch).
-// Serves the static site from dist/ and handles two forms:
+// Serves the static site from dist/, the Verse of the day (GET /api/verse), and two forms:
 //   POST /api/apply       creator applications  -> creator_applications table
 //   POST /api/subscribe   fan early-access list -> subscribers table
 // View both in Cloudflare: Storage & Databases → D1 → modyrnpulse-members → Console.
 
+import { VERSES } from './verses.js';
+
 const TYPES = ['Videos & shorts', 'Music', 'Podcasts', 'Writing'];
+
+// ---------- Verse of the day ----------
+// One verse per calendar day (US Mountain time), King James Version from bible-api.com, cached for the day.
+const FALLBACK = { reference: 'John 3:16', text: 'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.' };
+
+function todayKey() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Denver', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+
+function verseFor(day) {
+  const n = Math.floor(Date.parse(day + 'T12:00:00Z') / 86400000);
+  return VERSES[((n % VERSES.length) + VERSES.length) % VERSES.length];
+}
+
+async function verse(request, ctx) {
+  const day = todayKey();
+  const cache = caches.default;
+  const key = new Request(`https://modyrnpulse.com/api/verse?day=${day}`);
+  const hit = await cache.match(key);
+  if (hit) return hit;
+
+  const ref = verseFor(day);
+  let body = { ...FALLBACK, translation: 'King James Version', day, fallback: true };
+  try {
+    const r = await fetch(`https://bible-api.com/${encodeURIComponent(ref)}?translation=kjv`, { headers: { accept: 'application/json' } });
+    if (r.ok) {
+      const d = await r.json();
+      const text = String(d.text || '').replace(/\s+/g, ' ').trim();
+      if (text) body = { reference: d.reference || ref, text, translation: d.translation_name || 'King James Version', day };
+    }
+  } catch (err) {
+    console.error('verse fetch failed', err);
+  }
+  const res = new Response(JSON.stringify(body), {
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': body.fallback ? 'public, max-age=300' : 'public, max-age=3600' },
+  });
+  if (!body.fallback) ctx.waitUntil(cache.put(key, new Response(res.clone().body, { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=86400' } })));
+  return res;
+}
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 
 function cleanEmail(v) {
@@ -86,8 +127,9 @@ async function subscribe(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/verse' && request.method === 'GET') return verse(request, ctx);
     if (url.pathname === '/api/apply' || url.pathname === '/api/subscribe') {
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { allow: 'POST' } });
       const origin = request.headers.get('origin');

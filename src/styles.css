@@ -162,3 +162,14 @@ textarea.input { resize: vertical; min-height: 110px; line-height: 1.5; }
   .apply-form { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Verse of the day */
+.left-stack { display: flex; flex-direction: column; gap: 20px; }
+.verse { background: var(--violet); color: #FFFFFF; }
+.verse .module-title { color: #FFFFFF; }
+.verse-body { margin: 0; }
+.verse blockquote { margin: 4px 0 14px; padding: 0 0 0 14px; border-left: 4px solid var(--orange); }
+.verse blockquote p { margin: 0; font-size: 18px; line-height: 1.5; font-style: italic; color: #FFFFFF; }
+.verse figcaption { font-size: 14px; color: #E6E0FF; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.verse figcaption strong { font: 800 18px var(--head); text-transform: uppercase; letter-spacing: 0.03em; color: #FFFFFF; }
+.verse[aria-busy="true"] blockquote p { opacity: .7; }
